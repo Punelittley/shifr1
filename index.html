@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>квиз</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tenor+Sans&family=Unbounded:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+
+    
+</head>
+<body>
+
+    <div id="reg-screen">
+        <div class="reg-content">
+            <h1>Квиз</h1>
+            <div class="input-group">
+                <input type="text" id="teamInput" placeholder="" onkeydown="if(event.key==='Enter') addTeam()">
+                <button class="add-btn" onclick="addTeam()">+</button>
+            </div>
+            <div id="teamListPre"></div>
+            <button id="startBtn" class="btn-action btn-black" style="display:none; width: 100%;" onclick="startGame()">Начать игру</button>
+        </div>
+    </div>
+
+    <div id="finish-screen">
+        <h1 style="font-family:'Unbounded'; margin-bottom:30px; font-size:42px;">WINNERS</h1>
+        <div id="final-results-list"></div>
+        <button class="btn-restart" onclick="location.reload()">RESTART</button>
+    </div>
+
+    <div class="app-wrapper">
+        <main class="main-container">
+            <div class="round-num" id="round-num-label">РАУНД 1</div>
+            <h2 id="question-label">ЭТАП 1</h2>
+            <div class="slide-frame">
+                <div class="image-container">
+                    <div class="label-tag">Вопрос</div>
+                    <img id="main-img" src="" alt="Task">
+                </div>
+                <div id="hint-container" class="hint-container">
+                    <div class="label-tag" style="background:#ff0000">Подсказка</div>
+                    <img id="hint-img" src="" alt="Подсказка">
+                </div>
+                <div class="controls-row">
+                    <button class="btn-action" onclick="toggleHint()">Подсказка</button>
+                    <button class="btn-action btn-black" onclick="openAns()">Ответ</button>
+                </div>
+            </div>
+            <div class="navigation">
+                <button class="btn-action" id="prevBtn" onclick="moveSlide(-1)">Предыдущее</button>
+                <button class="btn-action" id="nextBtn" onclick="moveSlide(1)">Следующее</button>
+            </div>
+        </main>
+        
+        <aside class="sidebar">
+            <div class="sidebar-title">КОМАНДЫ</div>
+            <div id="team-sidebar-list"></div>
+        </aside>
+    </div>
+
+    <div id="modal">
+        <h3 style="margin-bottom:20px; font-family:'Unbounded'; font-size: 18px;">Верный ответ</h3>
+        <img id="ans-img" src="">
+        <button class="btn-action btn-black" style="margin-top: 30px; padding: 12px 30px; font-size: 14px; flex: none; width: auto; height: auto;" onclick="closeAns()">Продолжить Игру</button>
+    </div>
+<script src="script.js"></script>
+</body>
+</html>
